@@ -10,7 +10,8 @@ Cette fonction est appliquée UNE SEULE FOIS : par le pipeline TF-IDF du Membre 
 
 Choix (dataset CFPB en anglais à 99,7 %) :
 - minuscules ;
-- suppression des jetons d'anonymisation ([MASQUE], [DATE], [EMAIL]...) : aucun sens métier ;
+- suppression des jetons d'anonymisation ([MASQUE], [DATE], [EMAIL]...) et des masques CFPB
+  « XXXX » restés collés à un mot : aucun sens métier ;
 - suppression des chiffres, de la ponctuation et des symboles (apostrophes internes conservées : "didn't") ;
 - mots vides anglais OPTIONNELS (remove_stopwords=True) ; les négations sont toujours conservées.
 """
@@ -24,6 +25,9 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 # Jetons produits par src/data_prep.py (Membre 1)
 _RE_PLACEHOLDER = re.compile(
     r"\[(?:MASQUE|DATE|EMAIL|URL|IBAN|CARTE|COMPTE|TELEPHONE|NUMERO|NOM)\]", re.I)
+# Masques CFPB « XXXX » restés collés à un mot ou un nombre (ex. « XXXXand », « XXXX2025 ») :
+# en MAJUSCULES uniquement, pour ne pas toucher à des mots comme « Exxon ».
+_RE_CFPB_MASK = re.compile(r"X{2,}")
 _RE_APOS = re.compile(r"[’‘`´]")
 _RE_NON_LETTER = re.compile(r"[^a-z'\s]")  # chiffres, ponctuation, symboles
 _RE_EDGE_APOS = re.compile(r"(?<![a-z])'|'(?![a-z])")  # apostrophes isolées ou en bord de mot
@@ -49,6 +53,7 @@ def preprocess(text: object, remove_stopwords: bool = False) -> str:
     s = unicodedata.normalize("NFKD", str(text))
     s = "".join(ch for ch in s if not unicodedata.combining(ch))  # accents -> lettres simples
     s = _RE_PLACEHOLDER.sub(" ", s)
+    s = _RE_CFPB_MASK.sub(" ", s)
     s = _RE_APOS.sub("'", s).lower()
     s = _RE_NON_LETTER.sub(" ", s)
     s = _RE_EDGE_APOS.sub(" ", s)
