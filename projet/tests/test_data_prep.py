@@ -44,6 +44,20 @@ class TestAnonymize(unittest.TestCase):
         self.assertIn("[DATE]", t)
         self.assertNotIn("XXXX", t)
 
+    def test_names_after_english_title_with_dot(self):
+        t, _ = anonymize_text("I spoke to Mr. Smith and Mrs. Jones")
+        self.assertNotIn("Smith", t)
+        self.assertNotIn("Jones", t)
+
+    def test_mr_cooper_company_kept(self):
+        t, _ = anonymize_text("My loan with Mr. Cooper")
+        self.assertIn("Cooper", t)
+
+    def test_glued_cfpb_masks(self):
+        t, counts = anonymize_text("paid XXXXand XXXX2025")
+        self.assertNotIn("XX", t)
+        self.assertEqual(counts.get("[MASQUE]"), 2)
+
 
 class TestClean(unittest.TestCase):
     def test_negations_and_case_kept(self):
