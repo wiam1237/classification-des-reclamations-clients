@@ -1,4 +1,4 @@
 baseline,accuracy,f1_macro,f1_weighted,recall_macro,precision_macro,min_recall_class,min_recall,n_test,part_match,part_egalite,part_aucun_mot_cle
 majoritaire,0.2778,0.0483,0.1208,0.1111,0.0309,Checking or savings account,0.0,3297,,,
 mots_cles_simple,0.6991,0.5846,0.6843,0.5703,0.6336,Debt or credit management,0.0,3297,0.7938,0.0886,0.1177
-mots_cles_stopwords,0.6849,0.5756,0.6713,0.5572,0.6294,Debt or credit management,0.0,3297,0.7944,0.1013,0.1043
+mots_cles_stopwords,0.6849,0.5756,0.6713,0.5572,0.6294,Debt or credit management,0.0,3297,0.7947,0.101,0.1043
