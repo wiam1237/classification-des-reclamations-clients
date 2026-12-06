@@ -1,0 +1,61 @@
+{
+  "rows_raw": 16995,
+  "dropped": {
+    "texte_manquant_ou_vide": 0,
+    "etiquette_manquante": 0,
+    "texte_trop_court_<10_caracteres": 0,
+    "doublon_conflictuel_(meme_texte_etiquettes_differentes)": 23,
+    "doublon_exact": 491,
+    "categorie_rare_<10": 0
+  },
+  "params": {
+    "min_chars": 10,
+    "min_class_count": 10
+  },
+  "pii_replacements": {
+    "[MASQUE]": 156514,
+    "[DATE]": 24182,
+    "[URL]": 47,
+    "[EMAIL]": 6,
+    "[NUMERO]": 8,
+    "[NOM]": 13
+  },
+  "label_changes": {
+    "Credit card": "Credit card or prepaid card",
+    "Prepaid card": "Credit card or prepaid card",
+    "Payday loan, title loan, or personal loan": "Payday loan, title loan, personal loan, or advance loan"
+  },
+  "n_categories_before_rare_filter": 9,
+  "rare_categories_removed": {},
+  "rows_clean": 16481,
+  "n_categories": 9,
+  "residual_pii_check": {
+    "emails": 0,
+    "urls": 0,
+    "suites_de_chiffres_>=9": 0
+  },
+  "raw_columns": [
+    "Complaint ID",
+    "Product",
+    "Issue",
+    "Consumer complaint narrative"
+  ],
+  "raw_dtypes": {
+    "Complaint ID": "int64",
+    "Product": "str",
+    "Issue": "str",
+    "Consumer complaint narrative": "str"
+  },
+  "raw_missing_values": {
+    "Complaint ID": 0,
+    "Product": 0,
+    "Issue": 0,
+    "Consumer complaint narrative": 0
+  },
+  "split": {
+    "seed": 42,
+    "test_size": 0.2,
+    "train": 13184,
+    "test": 3297
+  }
+}

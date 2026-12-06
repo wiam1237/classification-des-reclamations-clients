@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# données brutes potentiellement sensibles : ne jamais pousser
+data/raw/*
+!data/raw/sample_synthetic_TEST_ONLY.csv
+!data/raw/.gitkeep
+.env
