@@ -1,0 +1,28 @@
+baseline,category,precision,recall,f1,support
+majoritaire,Credit card or prepaid card,0.2778,1.0,0.4348,916
+majoritaire,Checking or savings account,0.0,0.0,0.0,500
+majoritaire,Debt collection,0.0,0.0,0.0,472
+majoritaire,Mortgage,0.0,0.0,0.0,400
+majoritaire,"Money transfer, virtual currency, or money service",0.0,0.0,0.0,376
+majoritaire,Vehicle loan or lease,0.0,0.0,0.0,253
+majoritaire,Student loan,0.0,0.0,0.0,198
+majoritaire,"Payday loan, title loan, personal loan, or advance loan",0.0,0.0,0.0,153
+majoritaire,Debt or credit management,0.0,0.0,0.0,29
+mots_cles_simple,Credit card or prepaid card,0.6268,0.8526,0.7225,916
+mots_cles_simple,Checking or savings account,0.6538,0.54,0.5915,500
+mots_cles_simple,Debt collection,0.6908,0.7288,0.7093,472
+mots_cles_simple,Mortgage,0.8621,0.875,0.8685,400
+mots_cles_simple,"Money transfer, virtual currency, or money service",0.7381,0.5771,0.6478,376
+mots_cles_simple,Vehicle loan or lease,0.7247,0.7075,0.716,253
+mots_cles_simple,Student loan,0.9487,0.7475,0.8362,198
+mots_cles_simple,"Payday loan, title loan, personal loan, or advance loan",0.4571,0.1046,0.1702,153
+mots_cles_simple,Debt or credit management,0.0,0.0,0.0,29
+mots_cles_stopwords,Credit card or prepaid card,0.6116,0.8373,0.7069,916
+mots_cles_stopwords,Checking or savings account,0.6111,0.572,0.5909,500
+mots_cles_stopwords,Debt collection,0.6786,0.7246,0.7008,472
+mots_cles_stopwords,Mortgage,0.8672,0.865,0.8661,400
+mots_cles_stopwords,"Money transfer, virtual currency, or money service",0.7469,0.4867,0.5894,376
+mots_cles_stopwords,Vehicle loan or lease,0.7316,0.668,0.6983,253
+mots_cles_stopwords,Student loan,0.9542,0.7374,0.8319,198
+mots_cles_stopwords,"Payday loan, title loan, personal loan, or advance loan",0.4634,0.1242,0.1959,153
+mots_cles_stopwords,Debt or credit management,0.0,0.0,0.0,29
