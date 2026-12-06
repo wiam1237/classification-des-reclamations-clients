@@ -37,9 +37,9 @@ Groupe : [G2] · Version : finale · Date : 09/11/2026
 
 ## 5. Métriques, baseline et critères d'acceptation
 
-- Baseline et son résultat : classifieur à **règles de mots-clés** (un dictionnaire de termes par catégorie, la catégorie avec le plus de correspondances l'emporte), et à titre de repère le **classifieur majoritaire** (toujours la classe la plus fréquente). Résultat : [F1 macro ≈ 0,xx pour les règles, ≈ 0,xx pour le majoritaire ; à mesurer sur le jeu de test et à compléter].
-- Métrique principale et pourquoi : **F1-score macro** (moyenne du F1 par classe), car les catégories sont probablement déséquilibrées et une simple exactitude (accuracy) masquerait de mauvaises performances sur les classes rares mais coûteuses. On suit aussi le **rappel sur les catégories critiques** (fraude, facturation) car rater une réclamation urgente coûte plus cher qu'une fausse alerte.
-- Critères d'acceptation (un nombre, un jeu de données, une condition) : F1 macro ≥ **0,80** sur le jeu de test (20 % des données, jamais utilisé pour l'entraînement ni le réglage), **et** au moins **10 points de mieux** que la baseline à règles, **et** rappel ≥ 0,85 sur les catégories critiques.
+- Baseline et son résultat : classifieur à **règles de mots-clés** (un dictionnaire de termes par catégorie, la catégorie avec le plus de correspondances l'emporte), et à titre de repère le **classifieur majoritaire** (toujours la classe la plus fréquente). Résultat (jeu de test commun, 3 297 réclamations, `reports/baseline_results.csv`) : règles à mots-clés **F1 macro = 0,585** (accuracy 0,699) ; variante sans mots vides F1 macro = 0,576 (accuracy 0,685) ; majoritaire **F1 macro = 0,048** (accuracy 0,278).
+- Métrique principale et pourquoi : **F1-score macro** (moyenne du F1 par classe), car les catégories sont probablement déséquilibrées et une simple exactitude (accuracy) masquerait de mauvaises performances sur les classes rares mais coûteuses. On suit aussi le **rappel sur les catégories critiques** (fraude, facturation) [À redéfinir par le groupe avec les catégories CFPB] car rater une réclamation urgente coûte plus cher qu'une fausse alerte.
+- Critères d'acceptation (un nombre, un jeu de données, une condition) : F1 macro ≥ **0,80** sur le jeu de test (20 % des données, jamais utilisé pour l'entraînement ni le réglage), **et** au moins **10 points de mieux** que la baseline à règles, **et** rappel ≥ 0,85 sur les catégories critiques [À redéfinir par le groupe avec les catégories CFPB].
 
 ## 6. Architecture prévue (après la séance 5)
 
@@ -71,7 +71,7 @@ Tout s'exécute **en local / sur le serveur de l'organisation** : aucune donnée
 |---|---|---|
 | Langage et manipulation de données | Python, pandas | Standard pour le ML, écosystème riche, connu du groupe |
 | Vectorisation et modèle de classification | scikit-learn (TF-IDF, LogisticRegression / LinearSVC) | Rapide, léger, expliquable, suffisant pour un jeu de données de taille modeste ; pas besoin de GPU |
-| Prétraitement de texte | `re`, NLTK ou spaCy (modèle français) | Tokenisation, mots vides, lemmatisation pour le français |
+| Prétraitement de texte | `re` + scikit-learn (mots vides anglais `ENGLISH_STOP_WORDS`, négations conservées) | Tokenisation, minuscules, mots vides : le corpus CFPB est en anglais |
 | Évaluation | scikit-learn metrics (F1 macro, matrice de confusion) | Mesure directement les critères d'acceptation |
 | Interface de démonstration | Streamlit ou Flask [selon le dépôt] | Permet à l'agent de tester une réclamation et de voir la catégorie proposée rapidement |
 | Versionnement et reproductibilité | Git/GitHub, `requirements.txt` | Suivi du travail du groupe et exécution reproductible |
