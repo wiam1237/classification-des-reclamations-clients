@@ -108,7 +108,8 @@ def run_eda(df: pd.DataFrame, log: dict, reports_dir: Path) -> None:
                          "un split stratifié et envisager `class_weight='balanced'` (Membre 3).")
     attention.append(f"La baseline majoritaire atteindrait ≈ **{majority_share:.1%}** d'accuracy "
                      f"en prédisant « {dist['category'].iloc[0]} » : l'accuracy seule est trompeuse.")
-    if len(langs) > 1:
+    known_langs = langs.drop("unknown", errors="ignore")  # « unknown » n'est pas une langue
+    if len(known_langs) > 1:
         attention.append("Plusieurs langues détectées : le prétraitement (mots vides, mots-clés) doit "
                          "en tenir compte (Membre 2).")
     if "darija_latin" in langs.index or "ar" in langs.index:
