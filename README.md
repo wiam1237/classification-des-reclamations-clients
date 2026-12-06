@@ -4,7 +4,7 @@ Dépôt du groupe G2 (EMSI, Intelligence Artificielle & Data Science). Il contie
 
 - **`projet/`** — le projet de groupe : une application qui reçoit le texte d'une réclamation client,
   prédit sa catégorie, estime la confiance, détecte l'urgence et laisse un conseiller valider ou corriger.
-- **`tp/`** — les travaux pratiques du cours (TP0 à TP7), rendus individuellement par chaque membre.
+- **`tp/`** — les travaux pratiques du cours , rendus individuellement par chaque membre.
 
 ## Membres du groupe
 
@@ -17,20 +17,13 @@ Données : CFPB Consumer Complaint Database (réclamations en anglais, 9 catégo
 
 | Partie | Responsabilité | État |
 |---|---|---|
-| 1 — Données | Collecte, exploration, nettoyage, anonymisation, split train/test | ✅ Terminée |
-| 2 — NLP et baselines | Prétraitement partagé, baselines majoritaire et mots-clés | ✅ Terminée |
-| 3 — Machine Learning | TF-IDF + LogisticRegression / LinearSVC, évaluation | ⏳ À venir |
-| 4 — Backend | API FastAPI : prédiction, confiance, urgence, corrections | ⏳ À venir |
-| 5 — Frontend | Interface Streamlit pour le conseiller | ⏳ À venir |
+| 1 — Données | Collecte, exploration, nettoyage, anonymisation, split train/test |  Terminée |
+| 2 — NLP et baselines | Prétraitement partagé, baselines majoritaire et mots-clés |  Terminée |
+| 3 — Machine Learning | TF-IDF + LogisticRegression / LinearSVC, évaluation |  À venir |
+| 4 — Backend | API FastAPI : prédiction, confiance, urgence, corrections |  À venir |
+| 5 — Frontend | Interface Streamlit pour le conseiller |  À venir |
 
-Résultats de référence sur le jeu de test commun (3 297 réclamations) :
 
-| Baseline | Accuracy | F1 macro |
-|---|---|---|
-| Majoritaire | 0,278 | 0,048 |
-| Mots-clés | 0,699 | 0,585 |
-
-Objectif du modèle ML : F1 macro ≥ 0,80.
 
 ### Démarrage rapide
 
