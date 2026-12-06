@@ -25,6 +25,10 @@ class TestPreprocess(unittest.TestCase):
         self.assertEqual(preprocess(float("nan")), "")
         self.assertEqual(preprocess("[MASQUE] [DATE]"), "")
 
+    def test_glued_cfpb_masks_removed(self):
+        self.assertEqual(preprocess("called XXXXand paid XXXX2025, XXXXI said"), "called and paid i said")
+        self.assertEqual(preprocess("Exxon card"), "exxon card")
+
     def test_idempotent(self):
         once = preprocess("My Credit-Card was charged TWICE!!")
         self.assertEqual(preprocess(once), once)
