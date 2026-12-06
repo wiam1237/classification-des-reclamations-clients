@@ -47,7 +47,7 @@ python -m src.baseline
 │   ├── reports/     # rapports EDA et résultats des baselines
 │   ├── src/         # data_prep, eda, make_sample, preprocessing, baseline, patch_clean
 │   └── tests/       # tests unitaires
-├── tp/              # travaux pratiques du cours (tp0 à TP7)
+├── tp/              # travaux pratiques du cours 
 └── .github/         # intégration continue (TP7)
 ```
 
