@@ -80,9 +80,13 @@ _RE_URL = re.compile(r"(?:https?://|www\.)\S+", re.I)
 _RE_IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b")
 _RE_CFPB_DATE = re.compile(r"\bXX/XX/(?:\d{4}|\d{2}|XX(?:XX)?)\b")
 _RE_MASK = re.compile(r"\b[Xx]{2,}\b")
+# Masques CFPB collés à un mot ou un nombre (« XXXXand », « XXXX2025 ») : MAJUSCULES uniquement,
+# pour ne pas toucher à des mots comme « Exxon ».
+_RE_MASK_GLUED = re.compile(r"X{2,}")
 _RE_NUMRUN = re.compile(r"(?<![\w/])\+?\d[\d ().\-]{7,}\d(?![\w/])")
 _RE_TITLE_NAME = re.compile(
-    r"\b(Monsieur|Madame|Mademoiselle|Mme|Mlle|Mr|Mrs|Ms|Mister|M\.)\s+"
+    # point optionnel après le titre (« Mr. Smith ») ; alternatives longues avant les courtes
+    r"\b(Monsieur|Mademoiselle|Madame|Mister|Mlle\.?|Mme\.?|Mrs\.?|Mr\.?|Ms\.?|M\.)\s+"
     r"([A-ZÀ-ÖØ-Þ][\w'’\-]+(?:\s+[A-ZÀ-ÖØ-Þ][\w'’\-]+)?)"
 )
 _RE_SELF_NAME = re.compile(
@@ -91,7 +95,7 @@ _RE_SELF_NAME = re.compile(
     r"([A-ZÀ-ÖØ-Þ][\w'’\-]+(?:\s+[A-ZÀ-ÖØ-Þ][\w'’\-]+)?)"
 )
 _NOT_NAMES = {"monsieur", "madame", "mademoiselle", "le", "la", "les",
-              "cooper"}  # « Mr. Cooper » = société de prêt immobilier, pas une personne
+              "cooper", "coopers", "copper"}  # « Mr. Cooper » = société de prêt immobilier
 
 PII_PLACEHOLDERS = ["[EMAIL]", "[URL]", "[IBAN]", "[CARTE]", "[COMPTE]",
                     "[TELEPHONE]", "[NUMERO]", "[DATE]", "[MASQUE]", "[NOM]"]
@@ -115,6 +119,12 @@ def anonymize_text(text: str) -> tuple[str, dict[str, int]]:
     text = sub_simple(_RE_IBAN, "[IBAN]", text)
     text = sub_simple(_RE_CFPB_DATE, "[DATE]", text)
     text = sub_simple(_RE_MASK, "[MASQUE]", text)
+
+    def glued_mask(_m: re.Match) -> str:
+        bump("[MASQUE]")
+        return " [MASQUE] "
+
+    text = _RE_MASK_GLUED.sub(glued_mask, text)
 
     def numrun(m: re.Match) -> str:
         raw = m.group(0)
@@ -345,7 +355,7 @@ def _md_table(headers: list[str], rows: list[list]) -> str:
 
 
 def write_docs(df: pd.DataFrame, log: dict, docs_dir: Path, source: str, license_: str,
-               text_col: str, label_col: str, seed: int) -> None:
+               text_col: str, label_col: str, seed: int, id_col: str | None = None) -> None:
     docs_dir.mkdir(parents=True, exist_ok=True)
     counts = df["category"].value_counts()
     desc_path = Path(docs_dir).parent / "data" / "category_descriptions.json"
@@ -361,6 +371,11 @@ def write_docs(df: pd.DataFrame, log: dict, docs_dir: Path, source: str, license
     dropped_rows = [[k, v] for k, v in log["dropped"].items()]
     pii_rows = [[k, v] for k, v in sorted(log["pii_replacements"].items())] or [["(aucun)", 0]]
     langs = df["language"].value_counts()
+    id_type = "entier" if pd.api.types.is_integer_dtype(df["complaint_id"]) else "texte"
+    id_desc = (f"Identifiant d'origine du dataset (colonne `{id_col}`), non nominatif" if id_col
+               else "Identifiant non nominatif (C + n° de ligne dans le fichier brut)")
+    lang_desc = ("Langue estimée par heuristique ; valeurs observées : "
+                 + ", ".join(f"{lang} ({n / len(df):.1%})" for lang, n in langs.items()))
     text = f"""# Dictionnaire de données
 
 ## Source et licence
@@ -373,10 +388,10 @@ def write_docs(df: pd.DataFrame, log: dict, docs_dir: Path, source: str, license
 
 ## Fichier final : `data/processed/complaints_clean.csv`
 {_md_table(["Colonne", "Type", "Description"], [
-    ["complaint_id", "texte", "Identifiant non nominatif (C + n° de ligne dans le fichier brut)"],
+    ["complaint_id", id_type, id_desc],
     ["text", "texte", "Réclamation anonymisée et nettoyée (casse et négations conservées)"],
     ["category", "texte", "Étiquette cible normalisée"],
-    ["language", "texte", "Langue estimée par heuristique : fr / en / ar / darija_latin / unknown"],
+    ["language", "texte", lang_desc],
 ])}
 
 Fichier complémentaire : `data/processed/split.csv` (`complaint_id`, `split` = train/test),
@@ -403,14 +418,16 @@ Jetons utilisés : {", ".join(PII_PLACEHOLDERS)}.
 {_md_table(["Jeton", "Remplacements"], pii_rows)}
 
 **Limites** : e-mails, URL, IBAN/RIB, numéros de carte, téléphones et numéros longs sont détectés par
-expressions régulières ; les noms ne sont détectés que derrière un titre (« Monsieur X », « Mme X »)
-ou « je m'appelle X ». Adresses postales et noms isolés ne sont **pas** garantis détectés.
+expressions régulières ; les noms ne sont détectés que derrière un titre (« Monsieur X », « Mme X »,
+« Mr. X », « Mrs. X ») ou « je m'appelle X » / « my name is X ». Les **noms sans titre devant**
+(ex. « Prénom Nom, Attorney ») ne sont **pas** détectés automatiquement ; les adresses postales non plus.
+Les cas repérés à la relecture sont corrigés à la main (voir `docs/choix_de_conception.md`).
 Contrôle résiduel : {json.dumps(log['residual_pii_check'], ensure_ascii=False)}.
 
 ## Règles de nettoyage appliquées
 1. Suppression des textes/étiquettes manquants ou vides.
 2. Anonymisation (ci-dessus), puis entités HTML, Unicode NFC, caractères de contrôle, espaces.
-3. **Aucun mot supprimé** (négations « pas », « jamais », « aucun » conservées) ; casse conservée.
+3. **Aucun mot supprimé** (négations conservées : « pas, jamais, aucun / not, never, no ») ; casse conservée.
 4. Textes de moins de {log['params']['min_chars']} caractères supprimés.
 5. Étiquettes : espaces/Unicode normalisés, variantes de casse fusionnées. Modifications : {json.dumps(log['label_changes'], ensure_ascii=False) or '{}'}.
 6. Doublons conflictuels (même texte, étiquettes différentes) supprimés et listés dans `reports/label_conflicts.csv` ; doublons exacts dédupliqués.
@@ -453,7 +470,7 @@ def run(input_path: str, text_col: str | None = None, label_col: str | None = No
     (reports / "cleaning_log.json").write_text(
         json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    write_docs(df, log, root / "docs", source, license_, text_col, label_col, seed)
+    write_docs(df, log, root / "docs", source, license_, text_col, label_col, seed, id_col=id_col)
     run_eda(df, log, reports)
 
     print(f"Lignes brutes : {log['rows_raw']} -> propres : {log['rows_clean']} ({log['n_categories']} catégories)")
