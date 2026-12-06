@@ -11,10 +11,10 @@
 ## Fichier final : `data/processed/complaints_clean.csv`
 | Colonne | Type | Description |
 |---|---|---|
-| complaint_id | texte | Identifiant non nominatif (C + n° de ligne dans le fichier brut) |
+| complaint_id | entier | Identifiant d'origine du dataset (colonne `Complaint ID`), non nominatif |
 | text | texte | Réclamation anonymisée et nettoyée (casse et négations conservées) |
 | category | texte | Étiquette cible normalisée |
-| language | texte | Langue estimée par heuristique : fr / en / ar / darija_latin / unknown |
+| language | texte | Langue estimée par heuristique ; valeurs observées : en (99.7%), unknown (0.3%) |
 
 Fichier complémentaire : `data/processed/split.csv` (`complaint_id`, `split` = train/test),
 split stratifié 80/20 avec graine `42`. Le jeu de test ne sert
@@ -67,14 +67,16 @@ Jetons utilisés : [EMAIL], [URL], [IBAN], [CARTE], [COMPTE], [TELEPHONE], [NUME
 | [URL] | 47 |
 
 **Limites** : e-mails, URL, IBAN/RIB, numéros de carte, téléphones et numéros longs sont détectés par
-expressions régulières ; les noms ne sont détectés que derrière un titre (« Monsieur X », « Mme X »)
-ou « je m'appelle X ». Adresses postales et noms isolés ne sont **pas** garantis détectés.
+expressions régulières ; les noms ne sont détectés que derrière un titre (« Monsieur X », « Mme X »,
+« Mr. X », « Mrs. X ») ou « je m'appelle X » / « my name is X ». Les **noms sans titre devant**
+(ex. « Prénom Nom, Attorney ») ne sont **pas** détectés automatiquement ; les adresses postales non plus.
+Les cas repérés à la relecture sont corrigés à la main (voir `docs/choix_de_conception.md`).
 Contrôle résiduel : {"emails": 0, "urls": 0, "suites_de_chiffres_>=9": 0}.
 
 ## Règles de nettoyage appliquées
 1. Suppression des textes/étiquettes manquants ou vides.
 2. Anonymisation (ci-dessus), puis entités HTML, Unicode NFC, caractères de contrôle, espaces.
-3. **Aucun mot supprimé** (négations « pas », « jamais », « aucun » conservées) ; casse conservée.
+3. **Aucun mot supprimé** (négations conservées : « pas, jamais, aucun / not, never, no ») ; casse conservée.
 4. Textes de moins de 10 caractères supprimés.
 5. Étiquettes : espaces/Unicode normalisés, variantes de casse fusionnées. Modifications : {"Credit card": "Credit card or prepaid card", "Prepaid card": "Credit card or prepaid card", "Payday loan, title loan, or personal loan": "Payday loan, title loan, personal loan, or advance loan"}.
 6. Doublons conflictuels (même texte, étiquettes différentes) supprimés et listés dans `reports/label_conflicts.csv` ; doublons exacts dédupliqués.
