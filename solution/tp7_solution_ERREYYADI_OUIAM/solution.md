@@ -1,6 +1,6 @@
 # Exercices · Séance 9 (TP7) · Intégrer, déployer, surveiller
 
-**Groupe :** G2  ·  **Membres :** ERREYYADI Ouiam  ·  **Branche :** `exos`  ·  **Dossier :** `solution/`
+**Groupe :** G2  ·  **Membres :** ERREYYADI Ouiam  ·  **Branche :** `main`  ·  **Dossier :** `solution/`
 
 > Pour chaque exercice : (a) prédiction écrite **avant** d'exécuter, jamais corrigée ensuite ;
 > (b) sorties réelles collées brutes ; (c) écart avec la prédiction, et explication.
