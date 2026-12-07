@@ -250,6 +250,4 @@ Branche, commits, lien de la pull request, état de la CI (verte ?) :
 - **Pull request tp8 → main :** https://github.com/wiam1237/classification-des-reclamations-clients/pull/new/tp8
 - **CI :** en local, `ruff check maintai tests ui` donne « All checks passed! » et `python -m pytest` donne « 73 passed, 4 warnings ». État de la CI sur GitHub : à relever après l'ouverture de la PR.
 
-## 7. Ce qui reste flou
 
-…
