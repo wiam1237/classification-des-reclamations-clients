@@ -1,15 +1,23 @@
 # Exercices · Séance 9 (TP7) · Intégrer, déployer, surveiller
 
-**Groupe :** G2  ·  **Membres :** ERREYYADI Ouiam    ·  **Dossier :** `solution/`
+**Groupe :** G2  ·  **Membre :** ERREYYADI Ouiam  ·  **Date :** 07/12/2026  ·  **Dossier :** `solution/tp7_solution_ERREYYADI_OUIAM/`
 
 > Pour chaque exercice : (a) prédiction écrite **avant** d'exécuter, jamais corrigée ensuite ;
 > (b) sorties réelles collées brutes ; (c) écart avec la prédiction, et explication.
-> Rien n'est poussé ni publié : les étapes qui demandent un push, un tag, un `docker push`
-> ou une pull request portent la mention « non poussé : à faire avec le groupe ».
+> Les étapes qui demandent un push, un tag, un `docker push` ou une pull request n'ont pas
+> été faites : elles portent la mention « non poussé : à faire avec le groupe ».
+
+**Organisation.** Les exercices ont été faits dans une copie de travail du projet TP7 (le dossier
+`solution/` sur notre PC). Ce dossier du dépôt ne contient que ce compte rendu : le code ajouté ou
+modifié (`maintai/drift.py`, `maintai/monitoring.py`, `maintai/api/main.py`, `maintai/api/schemas.py`,
+`maintai/__init__.py`, `tests/test_api.py`, `tests/test_monitoring.py` et le `ci.yml` avec le test de
+fumée) est recopié dans les sections des exercices 3 à 6.
+
+Dans les sorties ci-dessous, `solution/` désigne cette copie de travail.
 
 ## Mise en place
 
-Dernière ligne de `python -m pytest` dans `solution/` (avant tout exercice) :
+Dernière ligne de `python -m pytest` dans la copie de travail (avant tout exercice) :
 
 ```
 ============= 1 failed, 49 passed, 4 warnings in 85.17s (0:01:25) =============
@@ -59,7 +67,7 @@ solution/
   variantes/ci_D.yml
 ```
 
-**Les lignes fausses**, trouvées en comparant les variantes entre elles (seules les lignes qui diffèrent sont gardées) :
+**Les lignes fausses**, trouvées en comparant les variantes entre elles (seules les lignes qui diffèrent sont gardées ; `<TAB>` marque la tabulation de la variante D) :
 
 ```
 =========== ci_A.yml : lignes propres
@@ -76,7 +84,7 @@ solution/
 =========== ci_D.yml : lignes propres
 @@ -33 +33 @@
 -      - run: python -m pytest                  # 6. les tests : un seul échec et la CI est rouge
-'+\t- run: python -m pytest                  # 6. les tests : un seul échec et la CI est rouge\r'
++<TAB>- run: python -m pytest                  # 6. les tests : un seul échec et la CI est rouge
 ```
 
 **Chaque variante copiée à la place de `.github/workflows/ci.yml`**, puis `python -m pytest tests/test_ci.py` depuis `solution/`, puis `git restore .github/workflows/ci.yml` :
@@ -136,7 +144,7 @@ FAILED tests/test_ci.py::test_image_is_published_only_for_version_tags_without_a
 - **Notre prédiction est juste pour les quatre variantes** : les quatre lignes fausses sont celles que nous avions repérées, et chaque test annoncé échoue bien.
 - **Écarts de détail** :
   - **D** : « tous les tests qui lisent le workflow échouent » est exact, mais il y a un test qui ne le lit pas : `test_deploy_compose_pulls_the_published_image` passe (5 échecs, 1 réussite).
-  - **A, B, C** : nous n'avions pas prévu que `test_workflow_works_in_the_project_folder` échouerait **aussi** pour B et C. Ce n'est pas leur erreur : c'est le chemin `TP/TP7` des variantes, différent de `tp/TP7` dans notre dépôt (et de `solution` ici). Pour la même raison, sur **notre** dépôt GitHub, les quatre variantes échoueraient probablement déjà à l'étape `setup-python`, dont le `cache-dependency-path: TP/TP7/requirements.txt` ne trouverait aucun fichier : à vérifier avec le groupe en poussant une variante.
+  - **B, C et D** : nous n'avions pas prévu que `test_workflow_works_in_the_project_folder` échouerait **aussi** pour B, C et D. Ce n'est pas leur erreur : c'est le chemin `TP/TP7` des variantes, différent de `tp/TP7` dans notre dépôt (et de `solution` ici). Pour la même raison, sur **notre** dépôt GitHub, les quatre variantes échoueraient probablement déjà à l'étape `setup-python`, dont le `cache-dependency-path: TP/TP7/requirements.txt` ne trouverait aucun fichier : à vérifier avec le groupe en poussant une variante.
   - **A** : « toutes les étapes run échouent » : en pratique la **première** étape `run:` échoue et GitHub saute les suivantes ; le résultat visible est le même (job rouge).
 - **(c) Deux erreurs laissent la PR d'apparence normale : B et C.** Sur une pull request, B fait tourner les deux jobs en parallèle et les deux sont verts ; C saute la publication, ce qui est de toute façon le comportement normal sur une PR. Rien ne se voit avant un tag.
 - **(c) La plus dangereuse le jour d'un tag `v*` : B.** Sans `needs: test`, le job `image` n'attend plus les tests : il construit **et publie** l'image sur ghcr.io même si un test échoue, et une image cassée peut partir en production. C est gênante (la version n'est jamais publiée, on s'en aperçoit quand le déploiement ne trouve pas l'image) mais elle ne publie rien de faux. A et D sont bruyantes : la CI est rouge, ou ne démarre même pas, et personne ne fusionne.
@@ -442,6 +450,7 @@ def test_health(client):
 FAILED tests/test_ci.py::test_workflow_works_in_the_project_folder - Assertio...
 FAILED tests/test_package.py::test_installed_version_matches_the_code - Asser...
 ================== 2 failed, 49 passed in 120.93s (0:02:00) ===================
+$ ruff check maintai tests ui
 All checks passed!
 ```
 
@@ -526,7 +535,7 @@ maintai-exos-ui-1    maintai:0.5.0   "python -m streamlit…"   ui        10 sec
 
 ### Sorties
 
-**1. L'étape ajoutée au job `image`, juste après `docker build`.** Elle se trouve dans **`solution/ci_exercice5.yml`** : c'est une copie du `ci.yml` de la racine avec le test de fumée ; le `.github/workflows/ci.yml` du dépôt a été restauré (`git restore`) et n'est pas modifié. Non poussé : le run GitHub Actions est à faire avec le groupe.
+**1. L'étape ajoutée au job `image`, juste après `docker build`.** Elle se trouvait dans `ci_exercice5.yml`, dans la copie de travail : c'est une copie du `ci.yml` de la racine avec le test de fumée ; le `.github/workflows/ci.yml` du dépôt a été restauré (`git restore`) et n'est pas modifié. Non poussé : le run GitHub Actions est à faire avec le groupe.
 
 ```diff
        - uses: actions/checkout@v5
@@ -595,7 +604,7 @@ test de fumée OK (essais /health : 7)
 durée : 9.7 s
 ```
 
-**3. Image cassée : `maintai.main:app` au lieu de `maintai.api.main:app`** dans `solution/Dockerfile`.
+**3. Image cassée : `maintai.main:app` au lieu de `maintai.api.main:app`** dans le `Dockerfile` de la copie de travail.
 
 ```
 CMD ["uvicorn", "maintai.main:app", "--host", "0.0.0.0", "--port", "8000"]
@@ -771,10 +780,10 @@ Rédaction seulement : l'exercice demande trois PC (production en v0.5.0, prépr
 
 ### Sorties
 
-`incident.jsonl` (300 relevés, un toutes les 5 minutes, du 24/11/2026 06:00 au 25/11/2026 06:55 UTC) a été copié sous le nom `predictions.jsonl` dans un dossier temporaire, et `MAINTAI_LOG_DIR` pointe vers ce dossier : le journal de l'API (`solution/logs/`) n'est pas touché.
+`incident.jsonl` (300 relevés, un toutes les 5 minutes, du 24/11/2026 06:00 au 25/11/2026 06:55 UTC) a été copié sous le nom `predictions.jsonl` dans un dossier temporaire, et `MAINTAI_LOG_DIR` pointe vers ce dossier : le journal de l'API (`logs/` de la copie de travail) n'est pas touché.
 
 ```
-MAINTAI_LOG_DIR=C:/Users/pc/AppData/Local/Temp/claude/s/693145730854/scratchpad/incident.x2MN
+MAINTAI_LOG_DIR=<dossier temporaire contenant predictions.jsonl>
 $ python -m maintai.drift
 300 relevés reçus, comparés à 5000 relevés d'entraînement
   temperature_c    écart  0.04   ok
