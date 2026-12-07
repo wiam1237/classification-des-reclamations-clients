@@ -1,0 +1,57 @@
+{
+  "sklearn_version": "1.8.0",
+  "seed": 42,
+  "cv_folds": 3,
+  "n_train": 13184,
+  "n_test": 3297,
+  "chosen_model": "logistic_regression",
+  "selection_reason": "Régression logistique retenue : F1 macro CV 0.7384, LinearSVC 0.7396. L'écart est inférieur à 0.01, et predict_proba fournit un score de confiance sans calibration supplémentaire.",
+  "cv_f1_macro": {
+    "logistic_regression": 0.7384058588998536,
+    "linear_svc": 0.7395594740610881
+  },
+  "best_params": {
+    "clf__C": 1.0,
+    "tfidf__max_df": 0.95,
+    "tfidf__min_df": 3,
+    "tfidf__ngram_range": [
+      1,
+      1
+    ]
+  },
+  "test_f1_macro": 0.7589045438143548,
+  "test_accuracy": 0.8089171974522293,
+  "provides_probability": true,
+  "probability_method": "predict_proba",
+  "calibrated": false,
+  "confidence_threshold": 0.45,
+  "confidence_threshold_rule": "Plus petit seuil avec exactitude des prédictions auto-acceptées ≥ 90% et couverture ≥ 50% (probabilités hors-pli du train)",
+  "confidence_threshold_estimated_on": "train out-of-fold, not test",
+  "needs_human_review_when": "max(predict_proba) < confidence_threshold",
+  "preprocessing": "src.preprocessing.preprocess inside TfidfVectorizer",
+  "class_weight": "balanced",
+  "labels": [
+    "Checking or savings account",
+    "Credit card or prepaid card",
+    "Debt collection",
+    "Debt or credit management",
+    "Money transfer, virtual currency, or money service",
+    "Mortgage",
+    "Payday loan, title loan, personal loan, or advance loan",
+    "Student loan",
+    "Vehicle loan or lease"
+  ],
+  "acceptance": {
+    "f1_macro_test": 0.7589045438143548,
+    "f1_macro_goal": 0.8,
+    "f1_macro_met": false,
+    "baseline_keywords_f1": 0.5846,
+    "delta_vs_keywords": 0.17430454381435478,
+    "delta_goal": 0.1,
+    "delta_met": true,
+    "critical_categories_defined": false,
+    "watch_min_recall": 0.7579787234042553,
+    "watch_min_recall_class": "Money transfer, virtual currency, or money service"
+  },
+  "final_fit_seconds": 3.62
+}

@@ -1,7 +1,7 @@
 # Classification intelligente des réclamations clients : Groupe G2
 
-**État :** Partie 1 (Données) et Partie 2 (Prétraitement et baselines) terminées.
-Parties 3 (modèle ML), 4 (API FastAPI) et 5 (interface Streamlit) à venir.
+**État :** Parties 1 (Données), 2 (Prétraitement et baselines) et 3 (modèle ML) terminées.
+Parties 4 (API FastAPI) et 5 (interface Streamlit) à venir.
 
 ## Installation et tests
 
@@ -82,25 +82,45 @@ Résultats sur le jeu de test commun (3 297 réclamations, `reports/baseline_res
 
 La classe majoritaire et l'ordre de départage sont appris sur le train uniquement ; le test n'a pas servi au réglage.
 
-## Pour les membres 3 et 4
+## Partie 3 : Machine learning et évaluation (Membre 3)
 
-- **Membre 3 (modèle)** : réutiliser la même fonction de prétraitement, par exemple
-  ```python
-  from sklearn.feature_extraction.text import TfidfVectorizer
-  from src.preprocessing import preprocess
-  TfidfVectorizer(preprocessor=preprocess)
-  ```
-  Charger les données avec `src.baseline.load_split()` (même split que les baselines).
-  Objectif : **F1 macro ≥ 0,80** sur le jeu de test commun **et au moins +10 points** par rapport
-  à la baseline à règles (0,5846, soit ≥ 0,685).
-- **Membre 4 (API)** : appliquer au texte reçu `src.data_prep.anonymize_text`, puis `preprocess`,
-  comme pour les données d'entraînement (sinon e-mails, numéros et noms arrivent bruts dans le modèle).
+```bash
+python -m src.train
+python -m unittest tests.test_train -v
+jupyter notebook notebooks/03_model_training.ipynb
+```
+
+| Fichier | Rôle |
+|---|---|
+| `src/train.py` | Grille TF-IDF + LogisticRegression / LinearSVC, validation croisée sur le train, choix, seuil, sauvegarde |
+| `notebooks/03_model_training.ipynb` | Même protocole, lecture des résultats |
+| `models/classifier_pipeline.joblib` | Pipeline complet : `preprocess` + TF-IDF + régression logistique |
+| `models/model_card.json` | Version de scikit-learn, paramètres, seuil de confiance |
+| `reports/model_evaluation.md` | Choix du modèle, comparaison aux baselines, critères d'acceptation |
+| `reports/confusion_matrix.png` | Matrice de confusion du modèle retenu, sur le test |
+| `reports/model_cv_results.csv`, `model_test_metrics.csv`, `model_per_class.csv` | Détail chiffré |
+| `tests/test_train.py` | Choix du modèle, seuil, rechargement joblib |
+
+Le réglage et le choix se font sur le train (validation croisée, graine 42). Le test commun n'est lu qu'ensuite. Résultat du pipeline retenu (régression logistique, unigrammes, `C=1`, `min_df=3`, `max_df=0,95`) :
+
+| | F1 macro | Accuracy |
+|---|---:|---:|
+| Régression logistique (test) | 0,7589 | 0,8089 |
+| LinearSVC, non retenu (test) | 0,7526 | 0,8256 |
+| Baseline mots-clés | 0,5846 | 0,6991 |
+
+L'écart avec les mots-clés est de **+0,174** (objectif +0,10 : atteint). Le F1 macro **0,759** reste sous l'objectif 0,80. Le détail et le rappel par classe sont dans `reports/model_evaluation.md`.
+
+Score de confiance : `predict_proba`. Seuil de revue humaine, estimé sur le train hors-pli et **pas** sur le test : **0,45** (`models/model_card.json`). En dessous, la partie 4 devrait renvoyer `needs_human_review: true`.
+
+## Pour le membre 4
+
+Appliquer au texte reçu `src.data_prep.anonymize_text`, puis laisser le pipeline appeler `preprocess` (ne pas vectoriser une seconde fois). Charger `models/classifier_pipeline.joblib` une seule fois au démarrage.
 
 ## À venir
 
 | Partie | Membre | Fichiers prévus |
 |---|---|---|
-| 3 : Modèle ML (TF-IDF + LogisticRegression / LinearSVC) | 3 | `src/train.py`, `models/` (modèle `joblib`, métriques ; non versionné), `reports/model_evaluation.md`, notebook d'entraînement, tests |
 | 4 : API backend (FastAPI) | 4 | `backend/` (`/health`, `/predict` → catégorie + score + indicateur d'urgence), tests de l'API |
 | 5 : Interface (Streamlit) | 5 | `frontend/` (saisie d'une réclamation, catégorie proposée, validation ou correction par l'agent) |
 
