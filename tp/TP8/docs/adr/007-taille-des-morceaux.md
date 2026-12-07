@@ -25,3 +25,9 @@ Nous retenons des **morceaux de 150 mots avec un chevauchement de 30**. C'est le
 - **Coût en séance 11** : le LLM lira les k morceaux trouvés. Avec k = 3 et 150 mots, la consigne dépasse 450 mots de contexte, contre environ 180 pour 60 mots. Sur un portable sans GPU, où une simple extraction prend déjà 8 à 10 s, une consigne plus longue rendra les réponses plus lentes. Pour limiter ce coût, on pourra essayer k = 2, voire k = 1 si le hit@1 suffit.
 - **À l'inverse**, des morceaux plus petits auraient donné une consigne courte, mais avec des réponses coupées et du contexte perdu : le LLM répondrait vite, mais faux ou « je ne sais pas ».
 - **À surveiller** : les écarts sont petits (une question sur 15 sépare 150 et 60 mots en hit@1), et le jeu de 15 questions est réduit. Il faudra relancer `python -m maintai.rag.evaluate` à chaque ajout de documents au corpus, surveiller les réponses coupées en bord de morceau (cas des chiffons) et mesurer en séance 11 le temps de réponse réel du LLM avec 3 morceaux de 150 mots. Si l'on change de modèle d'embedding, il faut reconstruire l'index et refaire ces mesures.
+
+
+
+
+
+

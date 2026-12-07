@@ -245,7 +245,10 @@ Copiez `docs/adr/000-modele.md` en `docs/adr/007-taille-des-morceaux.md` et remp
 
 Branche, commits, lien de la pull request, état de la CI (verte ?) :
 
-…
+- **Branche :** `tp8`, poussée sur `origin/tp8` (`git push -u origin tp8`).
+- **Commit :** `4227f85 TP8 : sprints 1 et 2, compte rendu et ADR 007` (74 fichiers : `tp/TP8` et `.github/workflows/ci.yml`, qui fait désormais travailler la CI dans `tp/TP8`).
+- **Pull request tp8 → main :** https://github.com/wiam1237/classification-des-reclamations-clients/pull/new/tp8
+- **CI :** en local, `ruff check maintai tests ui` donne « All checks passed! » et `python -m pytest` donne « 73 passed, 4 warnings ». État de la CI sur GitHub : à relever après l'ouverture de la PR.
 
 ## 7. Ce qui reste flou
 
