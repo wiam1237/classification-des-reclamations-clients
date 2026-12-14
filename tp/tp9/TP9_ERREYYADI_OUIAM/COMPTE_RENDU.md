@@ -1,6 +1,6 @@
 # Compte rendu · TP9, partie 2 : un assistant qui répond, cite et se défend
 
-**Groupe :** G2  ·  **Membre :** Ouiam ERREYYADI  ·  **Date :** 14/12/2026 ·  **Heure :** 12:07
+**Groupe :** G2  ·  **Membre :** Ouiam ERREYYADI  ·  **Date :** 14/12/2026 ·  **Heure :** 12.07
 
 > Toutes les mesures ont été faites sur mon PC (Windows, sans carte graphique, Ollama avec qwen2.5:1.5b et qwen3-embedding:0.6b).
 
