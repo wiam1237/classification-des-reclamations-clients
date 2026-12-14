@@ -199,11 +199,11 @@ Copiez `docs/adr/000-modele.md` en `docs/adr/008-reponses-et-citations.md`. Déc
 
 **Dépôt partagé :** [classification-des-reclamations-clients](https://github.com/wiam1237/classification-des-reclamations-clients) · [dossier `tp/tp9`](https://github.com/wiam1237/classification-des-reclamations-clients/tree/main/tp/tp9).
 
-Vérification du dépôt distant le 14/12/2026 : la branche par défaut est `main`. Le dernier commit touchant `tp/tp9` est `5440ba20` (« Add TP9 report and ADR documents ») et le workflow CI `ci` associé à ce commit est réussi (run 73). Aucune pull request TP9 n'apparaît dans la liste des PR du dépôt.
+Vérification du dépôt distant le 14/12/2026 : la branche par défaut est `main`. Avant l'ajout de ce rendu, le dernier commit touchant `tp/tp9` était `5440ba20` (« Add TP9 report and ADR documents ») et le workflow CI `ci` associé à ce commit était réussi (run 73).
 
-La contribution individuelle est publiée sur la branche `tp9-elouali-imane`, dans `tp/tp9/TP9-elouali_imane`, avec la même structure que le rendu de référence : compte rendu à la racine, dossiers `api/`, `docs/` et `rag/`.
+La contribution individuelle est publiée directement sur `main`, dans `tp/tp9/TP9-elouali_imane`, avec la même structure que le rendu de référence : compte rendu à la racine, dossiers `api/`, `docs/` et `rag/`.
 
-Aucune PR n'est encore créée ; [ouvrir la comparaison et créer la PR](https://github.com/wiam1237/classification-des-reclamations-clients/compare/main...tp9-elouali-imane?expand=1). La CI du dépôt se déclenche sur les pull requests ; aucun run n'est donc disponible pour cette branche avant sa création.
+La contribution a été ajoutée directement à la branche principale ; aucune pull request n'était nécessaire.
 
 ## 9. Ce qui reste flou
 
