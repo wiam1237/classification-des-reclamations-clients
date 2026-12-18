@@ -8,3 +8,6 @@ data/raw/*
 !data/raw/sample_synthetic_TEST_ONLY.csv
 !data/raw/.gitkeep
 .env
+
+# Base SQLite des corrections des agents
+data/corrections/

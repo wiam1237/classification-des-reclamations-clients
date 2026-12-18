@@ -1,7 +1,7 @@
 # Classification intelligente des réclamations clients : Groupe G2
 
-**État :** Parties 1 (Données), 2 (Prétraitement et baselines) et 3 (modèle ML) terminées.
-Parties 4 (API FastAPI) et 5 (interface Streamlit) à venir.
+**État :** Parties 1 (Données), 2 (Prétraitement et baselines), 3 (modèle ML) et 4 (API FastAPI) terminées.
+Partie 5 (interface Streamlit) à venir.
 
 ## Installation et tests
 
@@ -113,15 +113,31 @@ L'écart avec les mots-clés est de **+0,174** (objectif +0,10 : atteint). Le F1
 
 Score de confiance : `predict_proba`. Seuil de revue humaine, estimé sur le train hors-pli et **pas** sur le test : **0,45** (`models/model_card.json`). En dessous, la partie 4 devrait renvoyer `needs_human_review: true`.
 
-## Pour le membre 4
+## Partie 4 : API backend et système de décision (Membre 4)
 
-Appliquer au texte reçu `src.data_prep.anonymize_text`, puis laisser le pipeline appeler `preprocess` (ne pas vectoriser une seconde fois). Charger `models/classifier_pipeline.joblib` une seule fois au démarrage.
+```bash
+uvicorn backend.main:app --reload            # http://127.0.0.1:8000/docs
+python -m unittest tests.test_api -v
+```
+
+| Fichier | Rôle |
+|---|---|
+| `backend/main.py` | API FastAPI : `/health`, `/categories`, `/predict`, `/corrections`, statistiques et export CSV |
+| `backend/prediction.py` | Anonymisation, prédiction et seuil de revue humaine ; charge le pipeline au démarrage |
+| `backend/urgency.py` | Règles explicables de détection d'urgence |
+| `backend/corrections.py` | Validations/corrections des agents stockées dans SQLite |
+| `backend/schemas.py`, `backend/config.py` | Schémas d'API et configuration par variables d'environnement |
+| `docs/api_endpoints.md` | Documentation des routes, règles d'urgence et limites |
+| `tests/test_api.py` | Tests du backend et des routes |
+
+Le modèle utilise scikit-learn 1.8.0. `/predict` renvoie une catégorie, un score de confiance non calibré,
+un indicateur de revue humaine et une estimation heuristique de l'urgence. Les textes enregistrés dans
+les corrections sont anonymisés.
 
 ## À venir
 
 | Partie | Membre | Fichiers prévus |
 |---|---|---|
-| 4 : API backend (FastAPI) | 4 | `backend/` (`/health`, `/predict` → catégorie + score + indicateur d'urgence), tests de l'API |
 | 5 : Interface (Streamlit) | 5 | `frontend/` (saisie d'une réclamation, catégorie proposée, validation ou correction par l'agent) |
 
 À décider par le groupe : les **catégories critiques** (rappel ≥ 0,85 visé dans `docs/etude-de-conception.md`)
