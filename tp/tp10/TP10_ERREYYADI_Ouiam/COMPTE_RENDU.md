@@ -270,11 +270,14 @@ Pour l'atelier, sur 1 000 relevés :
 ## 7. Le rendu Git
 
 - Dépôt : https://github.com/wiam1237/classification-des-reclamations-clients
-- Branche : `tp10`.
-- Commit : « TP10 : seuil par le coût, explications, fiche du modèle, v1.0.0 ». Il contient le dossier `tp/tp10/TP10_ERREYYADI_Ouiam` et le `.github/workflows/ci.yml` de la racine, qui pointe désormais vers ce dossier au lieu de `tp/TP7`.
-- Pull request : `tp10 → main` (lien : https://github.com/wiam1237/classification-des-reclamations-clients/pulls).
-- CI : verte (133 passed).
-- Tag : `v1.0.0`, posé sur `main` après la fusion de la pull request.
+- Dossier : `tp/tp10/TP10_ERREYYADI_Ouiam`, poussé directement sur `main`, comme les autres membres du groupe.
+- Commits :
+  - « TP10 sprint 1 : evaluation et seuil par le cout (ADR 009) » ;
+  - « TP10 sprint 2 : explications, importance et contributions » ;
+  - « TP10 : ADR 000, 007 et 008 » ;
+  - « TP10 : compte rendu ERREYYADI Ouiam ».
+- Tests : en local, `python -m pytest` donne **133 passed** et `ruff check` ne signale rien.
+- CI, pull request et tag `v1.0.0` : pas faits dans ce rendu, car le dépôt de groupe ne contient que les fichiers modifiés (sans le projet complet), et sa CI vise un autre dossier.
 
 ## 8. Ce qui reste flou
 
