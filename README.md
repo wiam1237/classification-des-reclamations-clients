@@ -19,8 +19,8 @@ Données : CFPB Consumer Complaint Database (réclamations en anglais, 9 catégo
 |---|---|---|
 | 1 — Données | Collecte, exploration, nettoyage, anonymisation, split train/test |  Terminée |
 | 2 — NLP et baselines | Prétraitement partagé, baselines majoritaire et mots-clés |  Terminée |
-| 3 — Machine Learning | TF-IDF + LogisticRegression / LinearSVC, évaluation |  À venir |
-| 4 — Backend | API FastAPI : prédiction, confiance, urgence, corrections |  À venir |
+| 3 — Machine Learning | TF-IDF + LogisticRegression / LinearSVC, évaluation |  Terminée  |
+| 4 — Backend | API FastAPI : prédiction, confiance, urgence, corrections |  Terminée |
 | 5 — Frontend | Interface Streamlit pour le conseiller |  À venir |
 
 
